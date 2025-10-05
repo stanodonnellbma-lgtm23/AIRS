@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRS - Artificial Intelligence Receptionist Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- UPDATED: Loading Poppins for headings/logo AND Montserrat for body text -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles & Typography */
+        body {
+            /* Set default font to Montserrat Light (300) for "small text" */
+            font-family: 'Montserrat', sans-serif; 
+            font-weight: 300; /* Light weight for Avenir feel */
+            background-color: #F4F0E8;
+            color: #1f2937;
+        }
+
+        /* HEADINGS & LOGO: Use Poppins for bold, impactful elements */
+        h1, h2, h3, .logo-text, .btn-cta {
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        /* Core Gradient - Adjusted for light theme */
+        .bg-gradient-main {
+            background-image: none;
+            background-color: #F4F0E8;
+        }
+
+        /* CTA Button Styling - ACCENT COLOR CHANGED TO #00B5C9 */
+        .btn-cta {
+            background-color: #00B5C9; 
+            color: #1f2937; /* Dark text on bright button */
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(0, 181, 201, 0.3); /* Updated shadow color */
+        }
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 181, 201, 0.6); /* Updated hover shadow */
+        }
+
+        /* Sticky Navigation Bar (LIGHT MODE) */
+        .nav-scrolled {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding-top: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Scroll Reveal Animation Classes - (No change needed) */
+
+        /* Service Cards Micro-interaction (LIGHT MODE) */
+        .service-card {
+            background-color: #FFFFFF; /* Pure white card */
+            border: 1px solid #E5E7EB; /* Light border */
+            color: #374151; /* Card body text color */
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card:hover {
+            transform: scale(1.03); 
+            background-color: #FAFAFA; /* Subtle hover color */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Darker shadow for light mode */
+        }
+        
+        /* Abstract Visual Pulsing Effect (Less dramatic in light mode) */
+        @keyframes pulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.6; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        .orb-pulse {
+            animation: pulse 6s infinite ease-in-out;
+            box-shadow: 0 0 40px rgba(0, 181, 201, 0.4); /* Updated shadow color */
+            opacity: 0.6;
+        }
+
+        /* How It Works Connector Line - remains the same, will be visible on light background */
+        .connector-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            /* Flipped gradient for light background */
+            background: linear-gradient(to bottom, #00B5C9 0%, #E5E7EB 100%); /* Updated color */
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .connector-line {
+                left: 20px;
+            }
+        }
+
+        /* Form Input (LIGHT MODE) */
+        .form-input {
+            background-color: #FFFFFF; /* White input field */
+            border: 1px solid #D1D5DB; /* Light input border */
+            color: #1f2937; /* Dark text inside input */
+        }
+        .form-input:focus {
+             outline: none;
+             border-color: #00B5C9; /* Updated focus color */
+             box-shadow: 0 0 0 2px rgba(0, 181, 201, 0.5); /* Updated focus shadow */
+        }
+
+    </style>
+</head>
+<body class="bg-gradient-main">
+
+    <!-- Preloader -->
+    <div id="preloader" class="fixed inset-0 bg-[#F4F0E8] z-50 flex flex-col items-center justify-center transition-opacity duration-500">
+        <!-- Text color updated -->
+        <div class="text-4xl font-extrabold text-[#00B5C9] tracking-widest animate-pulse logo-text">AIRS</div>
+        <p class="mt-4 text-sm text-gray-600">Loading Intelligence...</p>
+    </div>
+
+    <!-- Header (Sticky Navigation) -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-6 px-4 md:px-8">
+        <div class="container mx-auto flex justify-between items-center max-w-7xl">
+            <!-- LOGO: Increased font size to text-4xl -->
+            <a href="#" class="text-4xl font-extrabold text-[#1f2937] tracking-wider logo-text">AIRS</a>
+            <nav class="hidden md:flex space-x-8">
+                <!-- Navigation Links: Removed 'Impact' link -->
+                <a href="#services" class="text-gray-600 hover:text-[#00B5C9] transition duration-200">Services</a>
+                <a href="#how-it-works" class="text-gray-600 hover:text-[#00B5C9] transition duration-200">How It Works</a>
+                <a href="#contact" class="px-4 py-2 rounded-full btn-cta text-sm font-semibold ml-4">Request a Demo</a>
+            </nav>
+            <!-- Mobile Menu Icon: Dark color -->
+            <button class="md:hidden text-[#1f2937] focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Hero Section -->
+        <section id="hero" class="relative pt-40 pb-20 md:pt-56 md:pb-40 text-center overflow-hidden bg-gradient-to-b from-[#F4F0E8] to-[#FFFFFF]">
+            <!-- Abstract 3D Visual -->
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
+                <!-- Orb color updated -->
+                <div class="w-80 h-80 md:w-[40rem] md:h-[40rem] bg-[#00B5C9] rounded-full orb-pulse blur-3xl"></div>
+            </div>
+
+            <div class="container mx-auto max-w-4xl px-6 relative z-10 scroll-reveal">
+                <!-- HEADING TEXT -->
+                <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold text-[#1f2937] leading-tight mb-3">
+                    Artificial Intelligence Receptionist Solutions
+                </h1>
+                
+                <!-- NEW MOTTO ADDED HERE -->
+                <p class="text-2xl sm:text-3xl font-extrabold text-[#00B5C9] mb-8">
+                    Never miss a call, never miss a lead.
+                </p>
+
+                <!-- Subtext: Inherits Montserrat Light -->
+                <p class="text-xl sm:text-2xl text-gray-600 mb-10">
+                    Seamless AI receptionists and chatbots that elevate your business, 24/7.
+                </p>
+                <a href="#contact" class="inline-block px-10 py-4 text-lg font-semibold rounded-full btn-cta scroll-reveal" style="transition-delay: 0.2s;">
+                    Request a Demo
+                </a>
+            </div>
+
+            <!-- Scroll Indicator: Dark color -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
+                <!-- Icon color updated -->
+                <a href="#services" class="text-[#00B5C9] animate-bounce">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 2: What We Do / Core Services -->
+        <section id="services" class="py-20 md:py-32 bg-[#FFFFFF]">
+            <div class="container mx-auto max-w-7xl px-6">
+                <!-- Heading: Dark text - Uses Poppins via h2 -->
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-16 text-[#1f2937] scroll-reveal">
+                    The <span class="text-[#00B5C9]">AIRS</span> Advantage
+                </h2>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Service 1: AI Receptionist -->
+                    <div class="service-card p-8 rounded-xl shadow-lg scroll-reveal" style="transition-delay: 0.1s;">
+                        <!-- Background and Icon color updated -->
+                        <div class="mb-4 inline-block p-3 rounded-full bg-[#00B5C9]/20">
+                            <!-- Icon: Cyan -->
+                            <svg class="w-8 h-8 text-[#00B5C9]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-5.264a2 2 0 01-1.789-2.894l3.5-7A2 2 0 0114 10zM5 18a2 2 0 012-2h4a2 2 0 012 2v2a2 2 0 01-2 2H7a2 2 0 01-2-2v-2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-[#1f2937]">Always-On Professionalism</h3>
+                        <!-- Description: Inherits Montserrat Light -->
+                        <p class="text-gray-600">Our AI-powered receptionists handle incoming calls with flawless professionalism, answer common questions, and route calls—so you never miss a lead.</p>
+                    </div>
+
+                    <!-- Service 2: AI Chatbots - UPDATED DESCRIPTION -->
+                    <div class="service-card p-8 rounded-xl shadow-lg scroll-reveal" style="transition-delay: 0.2s;">
+                        <!-- Background and Icon color updated -->
+                        <div class="mb-4 inline-block p-3 rounded-full bg-[#00B5C9]/20">
+                            <!-- Icon: Cyan -->
+                            <svg class="w-8 h-8 text-[#00B5C9]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 4v-4z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-[#1f2937]">Instant Engagement</h3>
+                        <!-- Description: Inherits Montserrat Light -->
+                        <p class="text-gray-600">Deploy intelligent chatbots on your website to capture leads, book appointments, and provide immediate support. They ensure a seamless, guided experience, including **automated SMS confirmations** for scheduled appointments.</p>
+                    </div>
+
+                    <!-- Service 3: Custom Solutions -->
+                    <div class="service-card p-8 rounded-xl shadow-lg scroll-reveal" style="transition-delay: 0.3s;">
+                        <!-- Background and Icon color updated -->
+                        <div class="mb-4 inline-block p-3 rounded-full bg-[#00B5C9]/20">
+                            <!-- Icon: Cyan -->
+                            <svg class="w-8 h-8 text-[#00B5C9]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-3 text-[#1f2937]">Tailored for Your Business</h3>
+                        <!-- Description: Inherits Montserrat Light -->
+                        <p class="text-gray-600">We build bespoke AI solutions to automate complex processes, manage client communications, and create a smarter, more efficient workflow uniquely tailored to your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: How It Works - The AIRS Workflow -->
+        <section id="how-it-works" class="py-20 md:py-32 relative">
+            <div class="container mx-auto max-w-5xl px-6 relative z-10">
+                <!-- Heading: Dark text - Uses Poppins via h2 -->
+                <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-16 text-[#1f2937] scroll-reveal">
+                    Our <span class="text-[#00B5C9]">Three-Step</span> Workflow
+                </h2>
+
+                <!-- Connector Line - remains visible on light background -->
+                <div class="connector-line hidden md:block"></div>
+
+                <div class="space-y-20">
+                    <!-- Step 1: Connect -->
+                    <div class="flex flex-col md:flex-row items-start md:items-center relative z-10 scroll-reveal" style="transition-delay: 0.1s;">
+                        <div class="w-full md:w-1/2 md:pr-12">
+                            <h3 class="text-3xl font-bold mb-3 text-[#1f2937] flex items-center">
+                                <!-- Step number color updated -->
+                                <span class="text-[#00B5C9] text-5xl font-extrabold mr-3">1.</span> Seamless Integration
+                            </h3>
+                            <!-- Description: Inherits Montserrat Light -->
+                            <p class="text-lg text-gray-600">We connect our AI directly with your existing tech stack—from your CRM and marketing platforms to scheduling and customer service tools—ensuring zero friction.</p>
+                        </div>
+                        <div class="hidden md:block w-1/2"></div>
+                    </div>
+
+                    <!-- Step 2: Customize -->
+                    <div class="flex flex-col md:flex-row-reverse items-start md:items-center relative z-10 scroll-reveal" style="transition-delay: 0.2s;">
+                        <div class="w-full md:w-1/2 md:pl-12">
+                            <h3 class="text-3xl font-bold mb-3 text-[#1f2937] flex items-center md:justify-end">
+                                <!-- Step number color updated -->
+                                <span class="text-[#00B5C9] text-5xl font-extrabold mr-3 md:ml-3 md:mr-0">2.</span> Intelligent Customization
+                            </h3>
+                            <!-- Description: Inherits Montserrat Light -->
+                            <p class="text-lg text-gray-600 md:text-right">We work with your team to train the AI on your unique brand voice, specific business processes, and industry knowledge to create a perfect, custom-tailored assistant.</p>
+                        </div>
+                        <div class="hidden md:block w-1/2"></div>
+                    </div>
+
+                    <!-- Step 3: Deploy -->
+                    <div class="flex flex-col md:flex-row items-start md:items-center relative z-10 scroll-reveal" style="transition-delay: 0.3s;">
+                        <div class="w-full md:w-1/2 md:pr-12">
+                            <h3 class="text-3xl font-bold mb-3 text-[#1f2937] flex items-center">
+                                <!-- Step number color updated -->
+                                <span class="text-[#00B5C9] text-5xl font-extrabold mr-3">3.</span> Effortless Deployment
+                            </h3>
+                            <!-- Description: Inherits Montserrat Light -->
+                            <p class="text-lg text-gray-600">Go live in a matter of days. Our dedicated team handles the technical launch and provides continuous support, ensuring immediate, measurable results for your business.</p>
+                        </div>
+                        <div class="hidden md:block w-1/2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Final Call-to-Action & Contact Form (Previously Section 5) -->
+        <section id="contact" class="py-20 md:py-32">
+            <div class="container mx-auto max-w-3xl px-6 text-center">
+                <!-- Heading: Changed "Revolutionize" to "Revolutionise" -->
+                <h2 class="text-4xl md:text-5xl font-extrabold text-[#1f2937] mb-6 scroll-reveal">
+                    Ready to Revolutionise Your Front Desk?
+                </h2>
+                <!-- Subtext: UPDATED TEXT TO MENTION PRICE QUOTE -->
+                <p class="text-xl text-gray-600 mb-12 scroll-reveal" style="transition-delay: 0.1s;">
+                    Join the future of business communication. Tell us about your needs below, and we'll provide a **custom price quote** for an AI solution that works for you.
+                </p>
+
+                <!-- Form: White background, subtle shadow -->
+                <form id="demoForm" class="bg-white p-8 md:p-12 rounded-2xl border border-gray-200 shadow-xl scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <input type="text" placeholder="Your Name" required class="form-input w-full p-3 rounded-lg text-[#1f2937] placeholder-gray-500">
+                        <input type="email" placeholder="Your Work Email" required class="form-input w-full p-3 rounded-lg text-[#1f2937] placeholder-gray-500">
+                    </div>
+                    <div class="mb-6">
+                        <input type="text" placeholder="Company Name (Optional)" class="form-input w-full p-3 rounded-lg text-[#1f2937] placeholder-gray-500">
+                    </div>
+                    <div class="mb-8">
+                        <textarea placeholder="Tell us about your needs..." rows="4" required class="form-input w-full p-3 rounded-lg text-[#1f2937] placeholder-gray-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full px-10 py-4 text-lg font-semibold rounded-full btn-cta">
+                        Request Your Free Demo
+                    </button>
+                    <!-- Message box text color updated -->
+                    <div id="messageBox" class="mt-4 text-[#00B5C9] font-medium hidden"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-gray-300">
+        <div class="container mx-auto max-w-7xl px-6 flex flex-col md:flex-row justify-between items-center text-gray-600 text-sm">
+            <p class="mb-4 md:mb-0">© 2025 ArtificialIntelligenceReceptionistSolutions (AIRS).</p>
+
+            <div class="flex space-x-6 mb-4 md:mb-0">
+                <!-- Link hover color updated -->
+                <a href="#" class="hover:text-[#00B5C9] transition">Privacy Policy</a>
+                <a href="#" class="hover:text-[#00B5C9] transition">Terms of Service</a>
+            </div>
+
+            <div class="flex space-x-4">
+                <!-- Icon hover color updated -->
+                <a href="#" class="hover:text-[#00B5C9] transition text-gray-600">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M22 0H2C.9 0 0 .9 0 2v20c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V2c0-1.1-.9-2-2-2zM8 19H5V8h3v11zM6.5 6.8c-.9 0-1.7-.8-1.7-1.7 0-.9.8-1.7 1.7-1.7.9 0 1.7.8 1.7 1.7 0 .9-.8 1.7-1.7 1.7zM20 19h-3v-5.6c0-1.3-.4-2.2-1.6-2.2-1.2 0-1.9.8-2.2 1.6-.1.3-.1.7-.1 1V19h-3V8h3v1.3c.5-.9 1.4-1.6 3.1-1.6 2.3 0 4 1.5 4 4.8V19z"/></svg>
+                </a>
+                <a href="#" class="hover:text-[#00B5C9] transition text-gray-600">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.14l-5.495-7.25-6.07 7.25H2.895l7.526-8.62L1.39 2.25h3.227l5.22 6.917L18.244 2.25zm-2.887 18.55L4.57 3.868h2.645l11.233 16.932h-2.645z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- JAVASCRIPT FOR INTERACTIVITY ---
+
+        // 1. Preloader Fade Out
+        document.addEventListener('DOMContentLoaded', () => {
+            const preloader = document.getElementById('preloader');
+            if (preloader) {
+                setTimeout(() => {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => preloader.style.display = 'none', 500);
+                }, 1000); 
+            }
+        });
+
+        // 2. Scroll Animation Setup
+        const navbar = document.getElementById('navbar');
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+
+
+        // 3. Scroll Animation and Sticky Nav Logic (Simplified after removing metrics)
+        const checkScroll = () => {
+            // Sticky Navbar
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+
+            // Scroll Reveal Logic
+            scrollRevealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                const viewHeight = window.innerHeight;
+
+                // Check if element is 80% of the way into the viewport
+                if (rect.top <= viewHeight * 0.85) {
+                    el.classList.add('visible');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', checkScroll);
+        // Run once on load to catch elements already in view
+        checkScroll();
+
+
+        // 4. Form Submission Handler (Simulated)
+        const demoForm = document.getElementById('demoForm');
+        const messageBox = document.getElementById('messageBox');
+
+        demoForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            messageBox.textContent = 'Sending request...';
+            messageBox.classList.remove('hidden', 'text-red-400');
+            messageBox.classList.add('text-[#00B5C9]'); // Color updated
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // In a real app, you would send data here and check response
+                const isSuccess = Math.random() > 0.1; // 90% chance of success for demo
+
+                if (isSuccess) {
+                    messageBox.textContent = 'Request received! We will contact you shortly.';
+                    demoForm.reset();
+                    messageBox.classList.remove('text-red-400');
+                    messageBox.classList.add('text-[#00B5C9]'); // Color updated
+                } else {
+                    messageBox.textContent = 'Error sending request. Please try again or email us directly.';
+                    messageBox.classList.remove('text-[#00B5C9]');
+                    messageBox.classList.add('text-red-400');
+                }
+            }, 1500); 
+        });
+
+    </script>
+</body>
+</html>
